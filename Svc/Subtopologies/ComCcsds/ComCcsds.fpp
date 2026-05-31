@@ -1,8 +1,11 @@
 module ComCcsds {
 
+    # Modified by obc-flight-software to add a formal HANDSHAKE packet queue.
+
     # ComPacket Queue enum for queue types
     enum Ports_ComPacketQueue : U8 {
         EVENTS,
+        HANDSHAKE,
         TELEMETRY 
     }
 
@@ -25,6 +28,10 @@ module ComCcsds {
         // Events (highest-priority)
         configurationTable.entries[Ports_ComPacketQueue::EVENTS].depth = ComCcsdsConfig::QueueDepths::events;
         configurationTable.entries[Ports_ComPacketQueue::EVENTS].priority = ComCcsdsConfig::QueuePriorities::events;
+
+        // Handshake control packets
+        configurationTable.entries[Ports_ComPacketQueue::HANDSHAKE].depth = ComCcsdsConfig::QueueDepths::handshake;
+        configurationTable.entries[Ports_ComPacketQueue::HANDSHAKE].priority = ComCcsdsConfig::QueuePriorities::handshake;
 
         // Telemetry
         configurationTable.entries[Ports_ComPacketQueue::TELEMETRY].depth = ComCcsdsConfig::QueueDepths::tlm;
