@@ -3,10 +3,10 @@ module FileHandlingConfig {
     constant BASE_ID = 0x05000000
     
     module QueueSizes {
-        constant fileUplink    = 10
-        constant fileDownlink  = 10
-        constant fileManager   = 10
-        constant prmDb         = 10
+        constant fileUplink    = 64
+        constant fileDownlink  = 64
+        constant fileManager   = 64
+        constant prmDb         = 64
     }
     
     module StackSizes {
@@ -25,9 +25,9 @@ module FileHandlingConfig {
 
     # File downlink configuration constants
     module DownlinkConfig {
-        constant timeout        = 1000         # File downlink timeout in ms
+        constant timeout        = 10000        # File downlink timeout in ms
         constant cooldown       = 1000         # File downlink cooldown in ms  
         constant cycleTime      = 1000         # File downlink cycle time in ms
-        constant fileQueueDepth = 10           # File downlink queue depth
+        constant fileQueueDepth = 64           # File downlink queue depth
     }
 }

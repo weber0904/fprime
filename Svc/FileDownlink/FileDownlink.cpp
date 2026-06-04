@@ -426,6 +426,9 @@ void FileDownlink ::enterCooldown() {
     this->m_mode.set(Mode::COOLDOWN);
     this->m_lastCompletedType = Fw::FilePacket::T_NONE;
     this->m_curTimer = 0;
+    // Invalidate any outstanding buffer return from the file that just ended or timed out.
+    // Otherwise a late return can arrive during cooldown and be mistaken for the current file.
+    this->m_lastBufferId++;
 }
 
 void FileDownlink ::downlinkPacket() {

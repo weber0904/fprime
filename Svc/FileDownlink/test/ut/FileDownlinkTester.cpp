@@ -279,6 +279,45 @@ void FileDownlinkTester ::timeout() {
     this->removeFile(sourceFileName);
 }
 
+void FileDownlinkTester ::timeoutIgnoresLateBufferReturn() {
+    ASSERT_EQ(FileDownlink::Mode::IDLE, this->component.m_mode.get());
+
+    const char* const sourceFileName = "source.bin";
+    const char* const destFileName = "dest.bin";
+    U8 data[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+    FileBuffer fileBufferOut(data, sizeof(data));
+    fileBufferOut.write(sourceFileName);
+
+    Fw::CmdStringArg sourceCmdStringArg(sourceFileName);
+    Fw::CmdStringArg destCmdStringArg(destFileName);
+    this->sendCmd_SendFile(INSTANCE, CMD_SEQ, sourceCmdStringArg, destCmdStringArg);
+    this->component.doDispatch();
+    this->component.Run_handler(0, 0);
+
+    for (U32 i = 0; i < TIMEOUT_MS / CYCLE_MS; i++) {
+        this->component.Run_handler(0, 0);
+    }
+
+    this->component.Run_handler(0, 0);
+    ASSERT_EQ(FileDownlink::Mode::COOLDOWN, this->component.m_mode.get());
+
+    // This dispatch processes the late start-packet buffer return while cooldown is active.
+    this->component.doDispatch();
+    ASSERT_EQ(FileDownlink::Mode::COOLDOWN, this->component.m_mode.get());
+
+    while (this->component.m_mode.get() != FileDownlink::Mode::IDLE) {
+        this->component.Run_handler(0, 0);
+    }
+
+    ASSERT_CMD_RESPONSE_SIZE(1);
+    Fw::CmdResponse expResp =
+        FILEDOWNLINK_COMMAND_FAILURES_DISABLED ? Fw::CmdResponse::OK : Fw::CmdResponse::EXECUTION_ERROR;
+    ASSERT_CMD_RESPONSE(0, FileDownlink::OPCODE_SENDFILE, CMD_SEQ, expResp);
+    ASSERT_EVENTS_DownlinkTimeout_SIZE(1);
+
+    this->removeFile(sourceFileName);
+}
+
 void FileDownlinkTester ::sendFilePort() {
     // Create a file
     const char* const sourceFileName = "source.bin";

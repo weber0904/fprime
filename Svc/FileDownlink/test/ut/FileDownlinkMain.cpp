@@ -34,6 +34,11 @@ TEST(FileDownlink, DownlinkTimeout) {
     tester.timeout();
 }
 
+TEST(FileDownlink, DownlinkTimeoutIgnoresLateBufferReturn) {
+    Svc::FileDownlinkTester tester;
+    tester.timeoutIgnoresLateBufferReturn();
+}
+
 TEST(FileDownlink, SendFilePort) {
     Svc::FileDownlinkTester tester;
     tester.sendFilePort();

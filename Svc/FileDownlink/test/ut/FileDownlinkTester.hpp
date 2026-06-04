@@ -106,6 +106,10 @@ class FileDownlinkTester : public FileDownlinkGTestBase {
     //!
     void timeout();
 
+    //! Timeout followed by a late buffer return
+    //!
+    void timeoutIgnoresLateBufferReturn();
+
     //! sendFilePort
     //! Test downlinking a file via a port
     //!
