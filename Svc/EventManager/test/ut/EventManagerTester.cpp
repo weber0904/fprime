@@ -322,7 +322,7 @@ void EventManagerTester::runDefaultFilteredIds() {
 #if EVENT_MANAGER_HAS_REPO_DEFAULT_FILTERED_IDS
     this->m_receivedPacket = false;
     this->invoke_to_LogRecv(0,
-                            static_cast<FwEventIdType>(EVENT_MANAGER_REPO_DEFAULT_FILTERED_TEST_ID),
+                            static_cast<FwEventIdType>(EVENT_MANAGER_REPO_DEFAULT_FILTERED_DP_WRITER_FILE_WRITTEN_ID),
                             timeTag,
                             Fw::LogSeverity::ACTIVITY_LO,
                             filteredBuff);
