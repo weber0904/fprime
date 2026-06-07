@@ -34,6 +34,15 @@ EventManager::EventManager(const char* name) : EventManagerComponentBase(name) {
         FILTER_DIAGNOSTIC_DEFAULT ? Enabled::ENABLED : Enabled::DISABLED;
 
     memset(m_filteredIDs, 0, sizeof(m_filteredIDs));
+
+    FwSizeType defaultEntry = 0U;
+#define EVENT_MANAGER_STORE_DEFAULT_FILTER(id_)                                                           \
+    do {                                                                                                  \
+        FW_ASSERT(defaultEntry < TELEM_ID_FILTER_SIZE, static_cast<FwAssertArgType>(defaultEntry));      \
+        this->m_filteredIDs[defaultEntry++] = static_cast<FwEventIdType>(id_);                           \
+    } while (0)
+    EVENT_MANAGER_APPLY_DEFAULT_FILTERED_IDS(EVENT_MANAGER_STORE_DEFAULT_FILTER);
+#undef EVENT_MANAGER_STORE_DEFAULT_FILTER
 }
 
 EventManager::~EventManager() {}

@@ -8,6 +8,12 @@
 #ifndef Config_EventManagerCfg_HPP_
 #define Config_EventManagerCfg_HPP_
 
+#ifdef __has_include
+#if __has_include("config/EventManagerDefaultFilteredIds.hpp")
+#include "config/EventManagerDefaultFilteredIds.hpp"
+#endif
+#endif
+
 // set default filters
 
 enum {
@@ -22,5 +28,9 @@ enum {
 enum {
     TELEM_ID_FILTER_SIZE = 25,  //!< Size of telemetry ID filter
 };
+
+#ifndef EVENT_MANAGER_APPLY_DEFAULT_FILTERED_IDS
+#define EVENT_MANAGER_APPLY_DEFAULT_FILTERED_IDS(APPLY)
+#endif
 
 #endif /* Config_EventManagerCfg_HPP_ */

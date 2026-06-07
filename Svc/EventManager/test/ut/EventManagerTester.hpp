@@ -22,6 +22,7 @@ class EventManagerTester : public Svc::EventManagerGTestBase {
     void runEventNominal();
     void runFilterEventNominal();
     void runFilterIdNominal();
+    void runDefaultFilteredIds();
     void runFilterDump();
     void runFilterInvalidCommands();
     void runEventFatal();

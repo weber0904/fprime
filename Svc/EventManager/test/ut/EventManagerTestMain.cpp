@@ -86,6 +86,22 @@ TEST(EventManagerTest, FilterIdTest) {
     tester.runFilterIdNominal();
 }
 
+TEST(EventManagerTest, DefaultFilteredIds) {
+    TEST_CASE(100.1.3, "Default filtered IDs apply at startup");
+
+    Svc::EventManager impl("EventManager");
+
+    impl.init(10, 0);
+
+    Svc::EventManagerTester tester(impl);
+
+    tester.init();
+
+    connectPorts(impl, tester);
+
+    tester.runDefaultFilteredIds();
+}
+
 TEST(EventManagerTest, FilterDumpTest) {
     TEST_CASE(100.1.3, "Dump filter values");
 

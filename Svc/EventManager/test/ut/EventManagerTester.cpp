@@ -309,6 +309,27 @@ void EventManagerTester::runFilterIdNominal() {
     ASSERT_EVENTS_SIZE(0);
 }
 
+void EventManagerTester::runDefaultFilteredIds() {
+    Fw::LogBuffer filteredBuff;
+    Fw::LogBuffer allowedBuff;
+    Fw::Time timeTag(TimeBase::TB_NONE, 0, 0);
+    U32 value = 10U;
+    Fw::SerializeStatus stat = filteredBuff.serializeFrom(value);
+    ASSERT_EQ(Fw::FW_SERIALIZE_OK, stat);
+    stat = allowedBuff.serializeFrom(value);
+    ASSERT_EQ(Fw::FW_SERIALIZE_OK, stat);
+
+    this->m_receivedPacket = false;
+    this->invoke_to_LogRecv(0, 268705799U, timeTag, Fw::LogSeverity::ACTIVITY_LO, filteredBuff);
+    this->m_impl.doDispatch();
+    ASSERT_FALSE(this->m_receivedPacket);
+
+    this->m_receivedPacket = false;
+    this->invoke_to_LogRecv(0, 29U, timeTag, Fw::LogSeverity::WARNING_HI, allowedBuff);
+    this->m_impl.doDispatch();
+    ASSERT_TRUE(this->m_receivedPacket);
+}
+
 void EventManagerTester::runFilterDump() {
     U32 cmdSeq = 21;
     // set random set of filters
