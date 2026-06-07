@@ -319,10 +319,16 @@ void EventManagerTester::runDefaultFilteredIds() {
     stat = allowedBuff.serializeFrom(value);
     ASSERT_EQ(Fw::FW_SERIALIZE_OK, stat);
 
+#if EVENT_MANAGER_HAS_REPO_DEFAULT_FILTERED_IDS
     this->m_receivedPacket = false;
-    this->invoke_to_LogRecv(0, 268705799U, timeTag, Fw::LogSeverity::ACTIVITY_LO, filteredBuff);
+    this->invoke_to_LogRecv(0,
+                            static_cast<FwEventIdType>(EVENT_MANAGER_REPO_DEFAULT_FILTERED_TEST_ID),
+                            timeTag,
+                            Fw::LogSeverity::ACTIVITY_LO,
+                            filteredBuff);
     this->m_impl.doDispatch();
     ASSERT_FALSE(this->m_receivedPacket);
+#endif
 
     this->m_receivedPacket = false;
     this->invoke_to_LogRecv(0, 29U, timeTag, Fw::LogSeverity::WARNING_HI, allowedBuff);
