@@ -7,6 +7,7 @@
 #include <mach/mach_init.h>
 #include <mach/mach_types.h>
 #include <mach/message.h>
+#include <mach/vm_map.h>
 #include <Fw/Types/Assert.hpp>
 #include <Os/Darwin/Cpu.hpp>
 
@@ -22,16 +23,28 @@ namespace Cpu {
 //! \param cpu_count: filled with CPU count
 //!
 //! \return success/failure using kern_return_t
-kern_return_t cpu_data_helper(processor_cpu_load_info_t& cpu_load_info, FwSizeType& cpu_count) {
+kern_return_t cpu_data_helper(processor_cpu_load_info_t& cpu_load_info,
+                              FwSizeType& cpu_count,
+                              mach_msg_type_number_t& processor_msg_count) {
     static_assert(std::numeric_limits<FwSizeType>::max() >= std::numeric_limits<natural_t>::max(),
                   "FwSizeType cannot hold natural_t values");
     natural_t cpu_count_natural;
-    mach_msg_type_number_t processor_msg_count;
     kern_return_t stat =
         host_processor_info(mach_host_self(), PROCESSOR_CPU_LOAD_INFO, &cpu_count_natural,
                             reinterpret_cast<processor_info_array_t*>(&cpu_load_info), &processor_msg_count);
     cpu_count = cpu_count_natural;
     return stat;
+}
+
+void release_cpu_data(processor_cpu_load_info_t cpu_load_info, mach_msg_type_number_t processor_msg_count) {
+    if (cpu_load_info == nullptr || processor_msg_count == 0U) {
+        return;
+    }
+
+    const vm_size_t allocationSize = static_cast<vm_size_t>(processor_msg_count * sizeof(integer_t));
+    const kern_return_t status =
+        vm_deallocate(mach_task_self(), reinterpret_cast<vm_address_t>(cpu_load_info), allocationSize);
+    FW_ASSERT(status == KERN_SUCCESS, static_cast<FwAssertArgType>(status));
 }
 
 //! \brief Query for a single CPU's ticks information
@@ -46,9 +59,10 @@ kern_return_t cpu_data_helper(processor_cpu_load_info_t& cpu_load_info, FwSizeTy
 //!
 //! \return success/failure using kern_return_t
 kern_return_t cpu_by_index(FwSizeType cpu_index, FwSizeType& used, FwSizeType& total) {
-    processor_cpu_load_info_t cpu_load_info;
+    processor_cpu_load_info_t cpu_load_info = nullptr;
     FwSizeType cpu_count = 0;
-    kern_return_t status = cpu_data_helper(cpu_load_info, cpu_count);
+    mach_msg_type_number_t processor_msg_count = 0U;
+    kern_return_t status = cpu_data_helper(cpu_load_info, cpu_count, processor_msg_count);
 
     // Failure for CPU index
     if (cpu_count <= cpu_index) {
@@ -63,14 +77,20 @@ kern_return_t cpu_by_index(FwSizeType cpu_index, FwSizeType& used, FwSizeType& t
         }
         used = total - per_cpu_info.cpu_ticks[CPU_STATE_IDLE];
     }
+    if (KERN_SUCCESS == status || cpu_load_info != nullptr) {
+        release_cpu_data(cpu_load_info, processor_msg_count);
+    }
     return status;
 }
 
 CpuInterface::Status DarwinCpu::_getCount(FwSizeType& cpu_count) {
-    processor_cpu_load_info_t cpu_load_info;
-    if (KERN_SUCCESS == cpu_data_helper(cpu_load_info, cpu_count)) {
+    processor_cpu_load_info_t cpu_load_info = nullptr;
+    mach_msg_type_number_t processor_msg_count = 0U;
+    if (KERN_SUCCESS == cpu_data_helper(cpu_load_info, cpu_count, processor_msg_count)) {
+        release_cpu_data(cpu_load_info, processor_msg_count);
         return Status::OP_OK;
     }
+    release_cpu_data(cpu_load_info, processor_msg_count);
     cpu_count = 0;
     return Status::ERROR;
 }
