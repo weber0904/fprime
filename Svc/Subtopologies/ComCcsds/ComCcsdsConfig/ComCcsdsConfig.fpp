@@ -37,7 +37,7 @@ module ComCcsdsConfig {
     module BuffMgr {
         constant frameAccumulatorSize  = 2048     
         constant commsBuffSize         = 2048      
-        constant commsFileBuffSize     = 4096      
+        constant commsFileBuffSize     = 2032      
         constant commsBuffCount        = 20        
         constant commsFileBuffCount    = 32       
         constant commsBuffMgrId        = 200      
