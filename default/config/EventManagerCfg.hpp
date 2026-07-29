@@ -3,6 +3,7 @@
  *
  *  Created on: Apr 16, 2015
  *      Author: tcanham
+ * Modified by CHEN, YOU-JUN for the OBC flight-software project.
  */
 
 #ifndef Config_EventManagerCfg_HPP_

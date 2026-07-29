@@ -1,5 +1,6 @@
 ####
 # F prime CMakeLists.txt:
+# Modified by CHEN, YOU-JUN for the OBC flight-software project.
 #
 # SOURCE_FILES: combined list of source and autocoding files
 # MOD_DEPS: (optional) module dependencies

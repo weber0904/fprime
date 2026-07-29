@@ -1,5 +1,6 @@
 # ======================================================================
 # FPP file for configuration of the communications stack
+# Modified by CHEN, YOU-JUN for the OBC flight-software project.
 # ======================================================================
 
 @ The width of packet descriptors when they are serialized by the framework

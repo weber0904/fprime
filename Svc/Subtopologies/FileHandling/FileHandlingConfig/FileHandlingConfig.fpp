@@ -1,4 +1,5 @@
 module FileHandlingConfig {
+    # Modified by CHEN, YOU-JUN for the OBC flight-software project.
     #Base ID for the FileHandling Subtopology, all components are offsets from this base ID
     constant BASE_ID = 0x05000000
     

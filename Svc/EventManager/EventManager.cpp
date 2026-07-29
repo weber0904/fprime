@@ -3,6 +3,7 @@
  *
  *  Created on: Mar 28, 2014
  *      Author: tcanham
+ * Modified by CHEN, YOU-JUN for the OBC flight-software project.
  */
 
 #include <cstdio>

@@ -2,6 +2,7 @@
 // \title  FileDownlink/test/ut/Tester.hpp
 // \author bocchino
 // \brief  hpp file for FileDownlink test harness implementation class
+// Modified by CHEN, YOU-JUN for the OBC flight-software project.
 //
 // \copyright
 // Copyright 2009-2015, by the California Institute of Technology.

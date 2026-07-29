@@ -1,6 +1,7 @@
 // ======================================================================
 // \title Os/Darwin/Cpu.cpp
 // \brief Darwin implementation for Os::Cpu
+// Modified by CHEN, YOU-JUN for the OBC flight-software project.
 // ======================================================================
 #include <mach/mach_error.h>
 #include <mach/mach_host.h>

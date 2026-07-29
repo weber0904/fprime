@@ -3,6 +3,7 @@
  *
  *  Created on: Mar 18, 2015
  *      Author: tcanham
+ * Modified by CHEN, YOU-JUN for the OBC flight-software project.
  */
 
 #include <Fw/Obj/SimpleObjRegistry.hpp>

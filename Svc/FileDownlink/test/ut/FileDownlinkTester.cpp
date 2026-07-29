@@ -2,6 +2,7 @@
 // \title  FileDownlinkTester.cpp
 // \author bocchino
 // \brief  cpp file for FileDownlink test harness implementation class
+// Modified by CHEN, YOU-JUN for the OBC flight-software project.
 //
 // \copyright
 // Copyright 2009-2015, by the California Institute of Technology.

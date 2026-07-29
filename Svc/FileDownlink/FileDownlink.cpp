@@ -2,6 +2,7 @@
 // \title  FileDownlink.hpp
 // \author bocchino, mstarch
 // \brief  hpp file for FileDownlink component implementation class
+// Modified by CHEN, YOU-JUN for the OBC flight-software project.
 //
 // \copyright
 // Copyright 2009-2015, by the California Institute of Technology.

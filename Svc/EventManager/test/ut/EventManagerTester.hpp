@@ -3,6 +3,7 @@
  *
  *  Created on: Mar 18, 2015
  *      Author: tcanham
+ * Modified by CHEN, YOU-JUN for the OBC flight-software project.
  */
 
 #ifndef EventManager_TEST_UT_EventManager_TESTER_HPP_
